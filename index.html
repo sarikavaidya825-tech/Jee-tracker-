@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d18">
+<meta name="description" content="JEE Main 2027 study tracker">
+<link rel="manifest" href="manifest.webmanifest">
+<title>JEE 2027 Tracker</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--panel2:#172238;--line:#263650;--text:#edf3ff;--muted:#9baac2;--blue:#5b9cff;--green:#35c98a;--amber:#f2b84b;--red:#ff707d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#152441 0,#090d18 52%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:84px}
+header{padding:22px 18px 12px;max-width:850px;margin:auto}header .eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.16em}h1{font-size:27px;margin:5px 0 2px}header p{margin:0;color:var(--muted);font-size:13px}
+main{max-width:850px;margin:auto;padding:0 14px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}.card,.panel{background:linear-gradient(145deg,#131e31,#0f1727);border:1px solid var(--line);border-radius:17px;padding:14px;box-shadow:0 8px 24px #0002}.stat strong{display:block;font-size:27px}.stat span{color:var(--muted);font-size:12px}.progress{height:9px;background:#26334a;border-radius:20px;overflow:hidden;margin-top:8px}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:20px;width:0}
+nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#0c1322ee;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+nav button{background:none;border:0;color:var(--muted);font-size:10px;padding:5px 4px;min-width:0;flex:1}nav button b{display:block;font-size:19px;font-weight:500}nav button.active{color:var(--blue)}
+h2{font-size:18px;margin:4px 0 12px}h3{font-size:14px;margin:12px 0 8px;color:#d9e6ff}.muted{color:var(--muted)}.small{font-size:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.subject{margin:12px 0}.subject-head{display:flex;justify-content:space-between;align-items:center;font-weight:700}.subject-head small{color:var(--muted);font-weight:500}
+input,select,textarea{width:100%;background:#0b1322;color:var(--text);border:1px solid #31415e;border-radius:10px;padding:11px;font:inherit;min-width:0}textarea{min-height:80px;resize:vertical}label{display:block;color:var(--muted);font-size:12px;margin:9px 0 5px}
+button.primary,.btn{background:var(--blue);color:#07101f;border:0;border-radius:10px;padding:11px 14px;font-weight:750;font-size:13px;cursor:pointer}.btn.secondary{background:#1c2a42;color:var(--text);border:1px solid var(--line)}.btn.danger{background:#49202b;color:#ffdce0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 12px}.pill{border:1px solid var(--line);background:#101a2c;color:var(--muted);border-radius:999px;padding:8px 12px;white-space:nowrap}.pill.active{background:#1d3b68;color:#eaf3ff;border-color:#427dcc}
+.checkrow{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #243149}.checkrow:last-child{border:0}.checkrow input{width:19px;height:19px;margin:2px 0 0;accent-color:var(--green);flex:none}.checkrow .name{flex:1}.checkrow.done .name{text-decoration:line-through;color:#8291a9}.tag{font-size:10px;color:var(--muted);border:1px solid var(--line);padding:3px 7px;border-radius:20px}
+.day{padding:12px 0;border-bottom:1px solid #26334a}.day:last-child{border:0}.day strong{color:var(--blue)}.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.empty{padding:24px;text-align:center;color:var(--muted)}.hidden{display:none!important}
+footer{text-align:center;color:#71819a;font-size:11px;padding:22px}
+@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">PERSONAL STUDY COMMAND CENTRE</div>
+ <h1>JEE MAIN <span style="color:var(--blue)">2027</span></h1>
+ <p>Dark mode · Chapter tracker · Daily plan · PYQs · Mock tests</p>
+</header>
+<main>
+ <section id="overview" class="view">
+  <div class="stats">
+   <div class="card stat"><strong id="overallPct">0%</strong><span>Syllabus progress</span><div class="progress"><i id="overallBar"></i></div></div>
+   <div class="card stat"><strong id="doneCount">0/0</strong><span>Chapters completed</span></div>
+   <div class="card stat"><strong id="pyqAccuracy">—</strong><span>PYQ accuracy</span></div>
+   <div class="card stat"><strong id="mockAverage">—</strong><span>Mock average</span></div>
+  </div>
+  <div class="panel">
+   <h2>Subject progress</h2>
+   <div id="subjectProgress"></div>
+  </div>
+  <div class="panel" style="margin-top:12px">
+   <h2>Quick log · today's practice</h2>
+   <div class="fieldgrid">
+    <div><label>PYQs attempted</label><input id="quickAttempted" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+    <div><label>PYQs correct</label><input id="quickCorrect" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+    <div><label>Focused hours</label><input id="quickHours" type="number" min="0" max="24" step=".5" inputmode="decimal" placeholder="0"></div>
+    <div><label>Date</label><input id="quickDate" type="date"></div>
+   </div>
+   <label>What did you learn / need to fix?</label><textarea id="quickNote" placeholder="Be specific. Record mistakes, not just hours."></textarea>
+   <div class="actions"><button class="primary" id="saveDaily">Save daily log</button></div>
+   <p class="small muted" id="logFeedback"></p>
+  </div>
+  <div class="panel" style="margin-top:12px"><h2>Latest daily logs</h2><div id="recentLogs" class="small muted">No logs yet.</div></div>
+ </section>
+ <section id="chapters" class="view hidden">
+  <h2>Chapter checklist</h2><p class="muted small">Tick only after learning the topic and attempting questions independently.</p>
+  <div class="tabs" id="subjectTabs"></div><div class="panel" id="chapterList"></div>
+ </section>
+ <section id="daily" class="view hidden">
+  <h2>16-day coverage sprint</h2><p class="muted small">29 December 2026 – 13 January 2027. Mark a day only when you have attempted the planned work.</p>
+  <div class="panel" id="sprintList"></div>
+  <div class="panel" style="margin-top:12px"><h2>Revision window</h2><div id="revisionList"></div></div>
+ </section>
+ <section id="pyq" class="view hidden">
+  <h2>PYQ practice log</h2>
+  <div class="panel">
+   <label>Subject</label><select id="pyqSubject"><option>Physics</option><option>Chemistry</option><option>Mathematics</option></select>
+   <label>Chapter</label><input id="pyqChapter" placeholder="e.g. Current Electricity">
+   <div class="fieldgrid"><div><label>Attempted</label><input id="pyqAttempt" type="number" min="0" inputmode="numeric"></div><div><label>Correct</label><input id="pyqCorrect" type="number" min="0" inputmode="numeric"></div></div>
+   <label>Source / year / shift (optional)</label><input id="pyqSource" placeholder="e.g. 2025 Jan Shift 1">
+   <div class="actions"><button class="primary" id="savePyq">Add PYQ record</button></div><p class="small muted" id="pyqFeedback"></p>
+  </div>
+  <div class="panel" style="margin-top:12px"><div class="row"><h2>Practice history</h2><span class="tag" id="pyqTotal">0 questions</span></div><div id="pyqHistory" class="small muted">No records yet.</div></div>
+ </section>
+ <section id="tests" class="view hidden">
+  <h2>Mock test centre</h2>
+  <div class="panel">
+   <label>Test name</label><input id="mockName" placeholder="e.g. Full syllabus mock 01">
+   <div class="fieldgrid">
+    <div><label>Date</label><input id="mockDate" type="date"></div>
+    <div><label>Score / 300</label><input id="mockScore" type="number" min="0" max="300" inputmode="numeric"></div>
+    <div><label>Physics score</label><input id="mockPhysics" type="number" min="0" max="100"></div>
+    <div><label>Chemistry score</label><input id="mockChem" type="number" min="0" max="100"></div>
+    <div><label>Mathematics score</label><input id="mockMath" type="number" min="0" max="100"></div>
+    <div><label>Questions attempted</label><input id="mockAttempt" type="number" min="0"></div>
+   </div>
+   <label>Analysis / weak areas</label><textarea id="mockAnalysis" placeholder="Why did you lose marks? What will you revise?"></textarea>
+   <div class="actions"><button class="primary" id="saveMock">Save mock result</button></div><p class="small muted" id="mockFeedback"></p>
+  </div>
+  <div class="panel" style="margin-top:12px"><h2>Mock history</h2><div id="mockHistory" class="small muted">No mock tests recorded.</div></div>
+ </section>
+ <section id="settings" class="view hidden">
+  <h2>Data & settings</h2>
+  <div class="panel">
+   <h3>Automatic local saving</h3><p class="small muted">Your progress is saved in this browser on this device. Clearing browser data or changing browsers may erase it. Export backups regularly.</p>
+   <div class="actions"><button class="primary" id="exportData">Export backup (JSON)</button><button class="btn secondary" id="importButton">Import backup</button><input id="importFile" type="file" accept=".json,application/json" class="hidden"></div>
+  </div>
+  <div class="panel" style="margin-top:12px">
+   <h3>Reset</h3><p class="small muted">This permanently clears this app's locally saved tracker data.</p><button class="btn danger" id="resetData">Reset all data</button>
+  </div>
+  <div class="panel" style="margin-top:12px"><h3>Install on Android</h3><p class="small muted">After hosting this folder over HTTPS, open its link in Chrome → menu ⋮ → Install app / Add to Home screen.</p></div>
+ </section>
+</main>
+<nav>
+ <button class="active" data-view="overview"><b>⌂</b>Home</button>
+ <button data-view="chapters"><b>☑</b>Chapters</button>
+ <button data-view="daily"><b>▦</b>Daily</button>
+ <button data-view="pyq"><b>◎</b>PYQs</button>
+ <button data-view="tests"><b>▤</b>Mocks</button>
+ <button data-view="settings"><b>⚙</b>More</button>
+</nav>
+<footer>JEE MAIN 2027 · Built for consistent, honest progress</footer>
+<script>
+const subjects={
+"Physics":["Units and Measurements","Kinematics","Laws of Motion","Work, Energy and Power","Gravitation","Thermodynamics","Kinetic Theory of Gases","Electrostatics","Current Electricity","Magnetic Effects of Current and Magnetism","Electromagnetic Induction","Alternating Current","Dual Nature of Matter","Atoms","Nuclei","Electronic Devices","Ray Optics","Wave Optics","Oscillations and Waves","Properties of Solids and Liquids","Experimental Skills"],
+"Chemistry":["Some Basic Concepts of Chemistry","Atomic Structure","Classification of Elements and Periodicity","Chemical Bonding and Molecular Structure","Chemical Thermodynamics","Chemical Equilibrium","Ionic Equilibrium","Redox Reactions","Electrochemistry","Chemical Kinetics","Coordination Compounds","d- and f-Block Elements","p-Block Elements","Some Basic Principles of Organic Chemistry","Hydrocarbons","Organic Compounds Containing Oxygen","Biomolecules","Principles Related to Practical Chemistry"],
+"Mathematics":["Basic Mathematics","Sets","Quadratic Equations","Matrices","Determinants","Sequence and Series","Binomial Theorem","Statistics","Vector Algebra","Three-Dimensional Geometry","Straight Lines","Circles","Limits and Continuity","Differentiation","Applications of Derivatives","Differential Equations","Probability"]
+};
+const sprint=[
+["29 Dec","Units and Measurements","Some Basic Concepts of Chemistry","Basic Mathematics + Sets"],
+["30 Dec","Kinematics","Atomic Structure","Quadratic Equations"],
+["31 Dec","Laws of Motion + Work, Energy and Power","Periodicity","Matrices"],
+["1 Jan","Gravitation","Chemical Bonding","Determinants"],
+["2 Jan","Thermodynamics + Kinetic Theory","Chemical Thermodynamics","Sequence and Series"],
+["3 Jan","Electrostatics","Equilibrium","Binomial Theorem"],
+["4 Jan","Current Electricity","Redox Reactions","Statistics"],
+["5 Jan","Magnetism","Electrochemistry","Vector Algebra"],
+["6 Jan","EMI + AC","Chemical Kinetics","3D Geometry"],
+["7 Jan","Dual Nature + Atoms","Coordination Compounds","Straight Lines"],
+["8 Jan","Nuclei + Electronic Devices","d- and f-Block","Circles"],
+["9 Jan","Ray Optics","p-Block","Limits and Continuity"],
+["10 Jan","Wave Optics","GOC","Differentiation"],
+["11 Jan","Oscillations and Waves","Hydrocarbons","Applications of Derivatives"],
+["12 Jan","Properties of Solids and Liquids","Oxygen-containing Organic Compounds","Differential Equations"],
+["13 Jan","Experimental Skills + Revision","Biomolecules + Practical Chemistry","Probability + Revision"]
+];
+const revision=["14 Jan · Physics revision + sectional test","15 Jan · Chemistry revision + sectional test","16 Jan · Mathematics revision + sectional test","17 Jan · Full mock + detailed analysis","18 Jan · Full mock + detailed analysis","19 Jan · Light revision and error notebook"];
+const KEY="jee2027_tracker_v1";
+let data=load();
+function fresh(){return {completed:[],sprintDone:[],logs:[],pyqs:[],mocks:[]}}
+function load(){try{return {...fresh(),...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch(e){return fresh()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));renderAll()}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function totalChapters(){return Object.values(subjects).flat().length}
+function chapterKey(s,c){return s+"|"+c}
+function renderOverview(){
+ const total=totalChapters(),done=data.completed.length,p=Math.round(done/total*100);
+ document.getElementById("overallPct").textContent=p+"%";document.getElementById("overallBar").style.width=p+"%";document.getElementById("doneCount").textContent=done+"/"+total;
+ let attempted=data.pyqs.reduce((a,x)=>a+x.attempt,0),correct=data.pyqs.reduce((a,x)=>a+x.correct,0);
+ document.getElementById("pyqAccuracy").textContent=attempted?Math.round(correct/attempted*100)+"%":"—";
+ document.getElementById("mockAverage").textContent=data.mocks.length?Math.round(data.mocks.reduce((a,x)=>a+x.score,0)/data.mocks.length)+"/300":"—";
+ document.getElementById("subjectProgress").innerHTML=Object.entries(subjects).map(([s,chs])=>{let n=chs.filter(c=>data.completed.includes(chapterKey(s,c))).length;let color=s==="Physics"?"#5b9cff":s==="Chemistry"?"#35c98a":"#f2b84b";return `<div class="subject"><div class="subject-head">${s}<small>${n}/${chs.length}</small></div><div class="progress"><i style="width:${n/chs.length*100}%;background:${color}"></i></div></div>`}).join("");
+ document.getElementById("recentLogs").innerHTML=data.logs.length?data.logs.slice(-5).reverse().map(x=>`<div class="day"><strong>${esc(x.date)}</strong> · ${esc(x.hours)} focused hours · ${x.attempt} PYQs, ${x.correct} correct<br>${esc(x.note||"")}</div>`).join(""):"No logs yet.";
+}
+let activeSubject="Physics";
+function renderChapters(){
+ document.getElementById("subjectTabs").innerHTML=Object.keys(subjects).map(s=>`<button class="pill ${s===activeSubject?"active":""}" data-sub="${s}">${s}</button>`).join("");
+ document.querySelectorAll("[data-sub]").forEach(b=>b.onclick=()=>{activeSubject=b.dataset.sub;renderChapters()});
+ document.getElementById("chapterList").innerHTML=subjects[activeSubject].map((c,i)=>{let done=data.completed.includes(chapterKey(activeSubject,c));return `<label class="checkrow ${done?"done":""}"><input type="checkbox" data-ch="${esc(c)}" ${done?"checked":""}><span class="name">${esc(c)}</span><span class="tag">${i+1}</span></label>`}).join("");
+ document.querySelectorAll("[data-ch]").forEach(el=>el.onchange=()=>{let k=chapterKey(activeSubject,el.dataset.ch);data.completed=el.checked?[...new Set([...data.completed,k])]:data.completed.filter(x=>x!==k);save();renderChapters()});
+}
+function renderDaily(){
+ document.getElementById("sprintList").innerHTML=sprint.map((d,i)=>`<div class="day"><div class="row"><strong>Day ${i+1} · ${d[0]}</strong><input type="checkbox" data-day="${i}" style="width:20px;height:20px;accent-color:var(--green)" ${data.sprintDone.includes(i)?"checked":""}></div><div class="small" style="margin-top:7px"><span style="color:var(--blue)">Physics:</span> ${esc(d[1])}<br><span style="color:var(--green)">Chemistry:</span> ${esc(d[2])}<br><span style="color:var(--amber)">Maths:</span> ${esc(d[3])}</div></div>`).join("");
+ document.querySelectorAll("[data-day]").forEach(el=>el.onchange=()=>{let n=+el.dataset.day;data.sprintDone=el.checked?[...new Set([...data.sprintDone,n])]:data.sprintDone.filter(x=>x!==n);save()});
+ document.getElementById("revisionList").innerHTML=revision.map(x=>`<div class="day small">${esc(x)}</div>`).join("");
+}
+function renderPyqs(){
+ let n=data.pyqs.reduce((a,x)=>a+x.attempt,0);document.getElementById("pyqTotal").textContent=n+" questions";
+ document.getElementById("pyqHistory").innerHTML=data.pyqs.length?data.pyqs.slice().reverse().map((x,i)=>`<div class="day"><strong>${esc(x.subject)}</strong> · ${esc(x.chapter)}<br>${x.correct}/${x.attempt} correct · ${x.attempt?Math.round(x.correct/x.attempt*100):0}% accuracy<br><span class="muted">${esc(x.source||"No source noted")} · ${esc(x.date)}</span></div>`).join(""):"No records yet.";
+}
+function renderMocks(){
+ document.getElementById("mockHistory").innerHTML=data.mocks.length?data.mocks.slice().reverse().map(x=>`<div class="day"><div class="row"><strong>${esc(x.name)}</strong><b>${x.score}/300</b></div><span class="muted">${esc(x.date)} · Attempted ${x.attempt}</span><br>Physics ${x.physics} · Chemistry ${x.chem} · Maths ${x.math}<br><span class="muted">${esc(x.analysis||"No analysis")}</span></div>`).join(""):"No mock tests recorded.";
+}
+function renderAll(){renderOverview();renderChapters();renderDaily();renderPyqs();renderMocks()}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("hidden",x.id!==b.dataset.view));window.scrollTo(0,0)});
+function val(id){return document.getElementById(id).value}
+document.getElementById("quickDate").value=new Date().toISOString().slice(0,10);document.getElementById("mockDate").value=new Date().toISOString().slice(0,10);
+document.getElementById("saveDaily").onclick=()=>{let a=+val("quickAttempted"),c=+val("quickCorrect"),h=+val("quickHours");if(c>a||a<0||h<0||!val("quickDate")){document.getElementById("logFeedback").textContent="Check the date and numbers. Correct answers cannot exceed attempts.";return}data.logs.push({date:val("quickDate"),attempt:a,correct:c,hours:h,note:val("quickNote")});save();document.getElementById("logFeedback").textContent="Daily log saved on this device.";["quickAttempted","quickCorrect","quickHours","quickNote"].forEach(id=>document.getElementById(id).value="")};
+document.getElementById("savePyq").onclick=()=>{let a=+val("pyqAttempt"),c=+val("pyqCorrect");if(!val("pyqChapter").trim()||a<0||c>a){document.getElementById("pyqFeedback").textContent="Enter a chapter and valid attempt/correct counts.";return}data.pyqs.push({subject:val("pyqSubject"),chapter:val("pyqChapter"),attempt:a,correct:c,source:val("pyqSource"),date:new Date().toLocaleDateString()});save();document.getElementById("pyqFeedback").textContent="PYQ record saved.";["pyqChapter","pyqAttempt","pyqCorrect","pyqSource"].forEach(id=>document.getElementById(id).value="")};
+document.getElementById("saveMock").onclick=()=>{let score=+val("mockScore");if(!val("mockName").trim()||score<0||score>300||!val("mockDate")){document.getElementById("mockFeedback").textContent="Enter a test name, date and score from 0 to 300.";return}data.mocks.push({name:val("mockName"),date:val("mockDate"),score,physics:+val("mockPhysics")||0,chem:+val("mockChem")||0,math:+val("mockMath")||0,attempt:+val("mockAttempt")||0,analysis:val("mockAnalysis")});save();document.getElementById("mockFeedback").textContent="Mock result saved.";["mockName","mockScore","mockPhysics","mockChem","mockMath","mockAttempt","mockAnalysis"].forEach(id=>document.getElementById(id).value="")};
+document.getElementById("exportData").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="jee-2027-backup.json";a.click();URL.revokeObjectURL(a.href)};
+document.getElementById("importButton").onclick=()=>document.getElementById("importFile").click();
+document.getElementById("importFile").onchange=async e=>{try{let obj=JSON.parse(await e.target.files[0].text());if(!obj||!Array.isArray(obj.completed)||!Array.isArray(obj.logs))throw Error();data={...fresh(),...obj};save();alert("Backup imported.")}catch(err){alert("That backup file could not be read.")}};
+document.getElementById("resetData").onclick=()=>{if(confirm("Delete all JEE tracker data from this browser? This cannot be undone.")){data=fresh();save();alert("Tracker reset.")}};
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+renderAll();
+</script>
+</body></html>

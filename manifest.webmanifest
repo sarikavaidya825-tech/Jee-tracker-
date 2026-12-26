@@ -1,0 +1,9 @@
+{
+  "name": "JEE Main 2027 Tracker",
+  "short_name": "JEE Tracker",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090d18",
+  "theme_color": "#090d18",
+  "description": "Personal JEE Main 2027 study tracker"
+}
